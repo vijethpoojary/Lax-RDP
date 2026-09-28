@@ -47,32 +47,41 @@ const STYLES = `
     height: 100%;
     
     /* Typography */
-    --rdp-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --rdp-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --rdp-font-size: 14px;
     --rdp-font-size-small: 0.85rem;
     
-    /* Colors - defaults (overridden by theme) */
-    --rdp-bg: #1a1a2e;
-    --rdp-surface: #16213e;
-    --rdp-border: #0f3460;
-    --rdp-text: #eeeeee;
-    --rdp-text-muted: #888888;
-    --rdp-accent: #51cf66;
-    --rdp-accent-text: #000000;
-    --rdp-error: #ff6b6b;
-    --rdp-success: #51cf66;
-    --rdp-btn-bg: #0f3460;
-    --rdp-btn-hover: #1a4a7a;
-    --rdp-btn-text: #eeeeee;
-    --rdp-btn-active-bg: #51cf66;
-    --rdp-btn-active-text: #000000;
-    --rdp-input-bg: #1a1a2e;
-    --rdp-input-border: #0f3460;
-    --rdp-input-focus-border: #51cf66;
+    /* Colors - Clean White SaaS Theme Defaults */
+    --rdp-bg: #f8fafc;
+    --rdp-surface: #ffffff;
+    --rdp-glass-bg: rgba(255, 255, 255, 0.95);
+    --rdp-surface-elevated: #f1f5f9;
+    --rdp-border: #e2e8f0;
+    --rdp-text: #0f172a;
+    --rdp-text-muted: #64748b;
+    --rdp-accent: #2563eb;
+    --rdp-accent-hover: #1d4ed8;
+    --rdp-accent-text: #ffffff;
+    --rdp-error: #ef4444;
+    --rdp-success: #10b981;
+    --rdp-btn-bg: #ffffff;
+    --rdp-btn-hover: #f1f5f9;
+    --rdp-btn-text: #1e293b;
+    --rdp-btn-active-bg: #2563eb;
+    --rdp-btn-active-text: #ffffff;
+    --rdp-input-bg: #ffffff;
+    --rdp-input-border: #cbd5e1;
+    --rdp-input-focus-border: #2563eb;
+    --rdp-modal-overlay: rgba(15, 23, 42, 0.45);
+    --rdp-modal-bg: #ffffff;
+    --rdp-screen-bg: #0f172a;
+    --rdp-screen-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     
-    /* Shape */
-    --rdp-border-radius: 4px;
-    --rdp-border-radius-lg: 8px;
+    /* Shape & Shadows */
+    --rdp-border-radius: 8px;
+    --rdp-border-radius-lg: 14px;
+    --rdp-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --rdp-shadow-lg: 0 20px 30px -10px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.05);
     
     font-family: var(--rdp-font-family);
     font-size: var(--rdp-font-size);
@@ -92,17 +101,20 @@ const STYLES = `
     background: var(--rdp-bg);
     color: var(--rdp-text);
     overflow: hidden;
+    position: relative;
 }
 
-/* Top Bar */
+/* Top Bar - Clean Unified Header */
 .rdp-topbar {
     background: var(--rdp-surface);
-    padding: 8px 16px;
+    padding: 10px 20px;
     display: flex;
     align-items: center;
     gap: 16px;
     border-bottom: 1px solid var(--rdp-border);
     flex-shrink: 0;
+    z-index: 10;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
 }
 
 .rdp-topbar.hidden { display: none; }
@@ -112,39 +124,106 @@ const STYLES = `
     align-items: center;
     gap: 8px;
     font-size: var(--rdp-font-size-small);
+    font-weight: 500;
+    background: var(--rdp-surface-elevated);
+    padding: 5px 12px;
+    border-radius: 9999px;
+    border: 1px solid var(--rdp-border);
 }
 
 .rdp-status-dot {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: var(--rdp-error);
-    transition: background 0.3s;
+    box-shadow: 0 0 10px var(--rdp-error);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.rdp-status-dot.connected { background: var(--rdp-success); }
+.rdp-status-dot.connected { 
+    background: var(--rdp-success);
+    box-shadow: 0 0 12px var(--rdp-success);
+    animation: rdp-pulse-glow 2s infinite;
+}
+
+@keyframes rdp-pulse-glow {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.15); }
+}
+
+.rdp-status-text {
+    letter-spacing: 0.02em;
+    color: var(--rdp-text);
+}
 
 .rdp-controls {
     margin-left: auto;
     display: flex;
+    align-items: center;
     gap: 8px;
 }
 
 .rdp-btn {
     background: var(--rdp-btn-bg);
-    border: none;
+    border: 1px solid var(--rdp-border);
     color: var(--rdp-btn-text);
-    padding: 6px 14px;
+    padding: 7px 16px;
     border-radius: var(--rdp-border-radius);
     cursor: pointer;
     font-size: var(--rdp-font-size-small);
     font-family: inherit;
-    transition: background 0.2s, color 0.2s;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(8px);
 }
 
-.rdp-btn:hover { background: var(--rdp-btn-hover); }
-.rdp-btn:active { background: var(--rdp-btn-active-bg); color: var(--rdp-btn-active-text); }
-.rdp-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.rdp-btn:hover { 
+    background: var(--rdp-btn-hover);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.rdp-btn:active { 
+    transform: translateY(0) scale(0.98); 
+    background: var(--rdp-btn-active-bg); 
+    color: var(--rdp-btn-active-text); 
+}
+
+.rdp-btn:disabled { 
+    opacity: 0.4; 
+    cursor: not-allowed; 
+    transform: none; 
+    box-shadow: none; 
+}
+
+.rdp-btn-connect {
+    background: var(--rdp-accent, #e11d48);
+    border: 1px solid rgba(225, 29, 72, 0.3);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+}
+
+.rdp-btn-connect:hover {
+    background: var(--rdp-accent-hover, #be123c);
+    box-shadow: 0 6px 20px rgba(225, 29, 72, 0.5);
+}
+
+.rdp-btn-disconnect {
+    background: rgba(244, 63, 94, 0.15);
+    border: 1px solid rgba(244, 63, 94, 0.3);
+    color: #fda4af;
+}
+
+.rdp-btn-disconnect:hover:not(:disabled) {
+    background: rgba(244, 63, 94, 0.3);
+    border-color: rgba(244, 63, 94, 0.5);
+    color: #ffffff;
+}
 
 /* Overflow Menu */
 .rdp-overflow-container {
@@ -154,7 +233,7 @@ const STYLES = `
 .rdp-btn-overflow {
     display: none;
     font-size: var(--rdp-font-size-small);
-    padding: 6px 10px;
+    padding: 7px 12px;
 }
 
 .rdp-btn-overflow.visible {
@@ -165,16 +244,17 @@ const STYLES = `
     position: absolute;
     top: 100%;
     right: 0;
-    margin-top: 4px;
+    margin-top: 6px;
     background: var(--rdp-surface);
     border: 1px solid var(--rdp-border);
     border-radius: var(--rdp-border-radius);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--rdp-shadow-lg);
     display: none;
     flex-direction: column;
-    min-width: 140px;
+    min-width: 160px;
     z-index: 100;
-    padding: 4px 0;
+    padding: 6px;
+    backdrop-filter: blur(20px);
 }
 
 .rdp-overflow-dropdown.open {
@@ -182,25 +262,23 @@ const STYLES = `
 }
 
 .rdp-overflow-dropdown .rdp-btn {
-    border-radius: 0;
+    border: none;
+    border-radius: calc(var(--rdp-border-radius) - 2px);
     text-align: left;
     justify-content: flex-start;
     white-space: nowrap;
+    padding: 8px 12px;
+    background: transparent;
 }
 
-.rdp-overflow-dropdown .rdp-btn:first-child {
-    border-radius: var(--rdp-border-radius) var(--rdp-border-radius) 0 0;
-}
-
-.rdp-overflow-dropdown .rdp-btn:last-child {
-    border-radius: 0 0 var(--rdp-border-radius) var(--rdp-border-radius);
+.rdp-overflow-dropdown .rdp-btn:hover {
+    background: var(--rdp-btn-hover);
 }
 
 .rdp-btn.rdp-collapsed {
     display: none !important;
 }
 
-/* No word wrapping, single line text for buttons */
 .rdp-btn-no-wrap {
     white-space: nowrap;
     overflow: hidden;
@@ -214,17 +292,16 @@ const STYLES = `
     display: flex;
     justify-content: center;
     align-items: stretch;
-    padding: 8px;
+    padding: 12px;
     min-height: 0;
-    /* Scrolling controlled via CSS custom properties - only scroll when needed */
     overflow-x: var(--rdp-overflow-x, hidden);
     overflow-y: var(--rdp-overflow-y, hidden);
 }
 
 .rdp-screen {
-    background: #000;
-    border: 2px solid var(--rdp-border);
-    border-radius: var(--rdp-border-radius);
+    background: var(--rdp-screen-bg, #000000);
+    border: 1px solid var(--rdp-border);
+    border-radius: var(--rdp-border-radius-lg);
     overflow: hidden;
     position: relative;
     flex: 1;
@@ -232,20 +309,20 @@ const STYLES = `
     display: flex;
     justify-content: center;
     align-items: center;
-    /* Minimum dimensions from options (0 = auto) */
+    box-shadow: var(--rdp-screen-shadow, 0 8px 30px rgba(0, 0, 0, 0.4));
     min-width: var(--rdp-screen-min-width, 0);
 }
 
 .rdp-screen canvas {
     display: block;
-    /* When min dimensions are set, canvas respects them; otherwise scales to fit */
     min-width: var(--rdp-canvas-min-width, 0);
     min-height: var(--rdp-canvas-min-height, 0);
     max-width: 100%;
     max-height: 100%;
+    cursor: default;
 }
 
-/* API Cursor Overlay - shown when using programmatic mouse API */
+/* API Cursor Overlay */
 .rdp-api-cursor {
     position: absolute;
     pointer-events: none;
@@ -261,7 +338,7 @@ const STYLES = `
 .rdp-api-cursor-icon {
     width: 24px;
     height: 24px;
-    filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.7));
+    filter: drop-shadow(1px 2px 4px rgba(0, 0, 0, 0.8));
 }
 
 .rdp-loading {
@@ -270,58 +347,83 @@ const STYLES = `
     left: 50%;
     transform: translate(-50%, -50%);
     text-align: center;
+    cursor: pointer;
+    padding: 28px 36px;
+    border-radius: var(--rdp-border-radius-lg);
+    background: var(--rdp-glass-bg);
+    border: 1px solid var(--rdp-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--rdp-shadow-lg);
+}
+
+.rdp-loading:hover {
+    border-color: var(--rdp-accent);
+    transform: translate(-50%, -52%);
+    box-shadow: var(--rdp-shadow-lg), 0 0 24px rgba(99, 102, 241, 0.25);
+}
+
+.rdp-icon-standby {
+    font-size: 2.4rem;
+    margin-bottom: 12px;
+    display: inline-block;
+    filter: drop-shadow(0 4px 12px rgba(99, 102, 241, 0.35));
+    transition: transform 0.2s ease;
+}
+
+.rdp-loading:hover .rdp-icon-standby {
+    transform: scale(1.1);
 }
 
 .rdp-loading p {
-    color: #ccc;
+    color: var(--rdp-text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.rdp-loading .rdp-loading-hint {
+    color: var(--rdp-text-muted);
+    font-size: 0.8rem;
+    font-weight: 400;
+    margin-top: 4px;
 }
 
 .rdp-spinner {
-    width: 36px;
-    height: 36px;
-    border: 3px solid #333;
-    border-top-color: var(--rdp-accent);
-    border-radius: 50%;
-    animation: rdp-spin 1s linear infinite;
-    margin: 0 auto 12px;
+    display: none !important;
 }
 
-@keyframes rdp-spin {
-    to { transform: rotate(360deg); }
-}
-
-/* Bottom Bar */
+/* Bottom Bar - Telemetry Footer */
 .rdp-bottombar {
-    background: var(--rdp-surface);
-    padding: 6px 16px;
+    background: var(--rdp-glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 8px 20px;
     font-size: var(--rdp-font-size-small);
     color: var(--rdp-text-muted);
     display: flex;
     justify-content: space-between;
+    align-items: center;
     border-top: 1px solid var(--rdp-border);
     flex-shrink: 0;
 }
 
 .rdp-bottombar.hidden { display: none; }
 
-/* Fullscreen auto-hide: bars slide off-screen when .rdp-bar-hidden is added.
- * Uses opacity + translateY + visibility so CSS transitions work (display:none can't animate).
- * pointer-events:none prevents invisible bars from intercepting mouse events.
- *
- * In WINDOWED mode bars are in normal flex flow (default) — they push the screen down/up.
- * In FULLSCREEN mode (.rdp-fullscreen-overlay-mode on container) bars are absolutely
- * positioned so they OVERLAY the screen instead of taking up flex flow space.
- * This means the canvas fills 100% of the container height in fullscreen regardless
- * of bar visibility, with no persistent gap at top/bottom.
- */
-.rdp-topbar {
-    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+.rdp-resolution, .rdp-latency {
+    font-feature-settings: "tnum";
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
-.rdp-bottombar {
+
+/* Fullscreen auto-hide */
+.rdp-topbar, .rdp-bottombar {
     transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
 }
 
-/* Overlay mode: remove bars from flex flow so screen-wrapper fills the full height */
 .rdp-container.rdp-fullscreen-overlay-mode .rdp-topbar {
     position: absolute;
     top: 0;
@@ -336,12 +438,9 @@ const STYLES = `
     right: 0;
     z-index: 10;
 }
-/* Container needs relative positioning for absolute children */
 .rdp-container.rdp-fullscreen-overlay-mode {
     position: relative;
 }
-/* In fullscreen, remove the screen-wrapper padding, screen border, and border-radius
- * so the canvas fills edge-to-edge with zero gap on all four sides. */
 .rdp-container.rdp-fullscreen-overlay-mode .rdp-screen-wrapper {
     padding: 0;
 }
@@ -362,9 +461,6 @@ const STYLES = `
     visibility: hidden;
     pointer-events: none;
 }
-/* When inside overlay mode, the .rdp-fullscreen-overlay-mode .rdp-bottombar rule has
- * specificity (0,3,0)=30, which beats .rdp-bottombar.rdp-bar-hidden at (0,2,0)=20.
- * This scoped rule has specificity (0,4,0)=40 and guarantees the hide state wins. */
 .rdp-container.rdp-fullscreen-overlay-mode .rdp-bottombar.rdp-bar-hidden {
     opacity: 0;
     transform: translateY(100%);
@@ -378,7 +474,7 @@ const STYLES = `
     pointer-events: none;
 }
 
-/* Modal */
+/* Modern SaaS Modal */
 .rdp-modal {
     display: none;
     position: absolute;
@@ -386,51 +482,85 @@ const STYLES = `
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.7);
+    background: var(--rdp-modal-overlay, rgba(3, 7, 18, 0.75));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     justify-content: center;
     align-items: center;
-    z-index: 10;
+    z-index: 1000;
+    animation: rdp-modal-fade 0.2s ease-out;
+}
+
+@keyframes rdp-modal-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 .rdp-modal.active { display: flex; }
 
 .rdp-modal-content {
-    background: var(--rdp-surface);
-    padding: 24px;
+    background: var(--rdp-modal-bg);
+    padding: 28px 32px;
     border-radius: var(--rdp-border-radius-lg);
-    max-width: 360px;
-    width: 90%;
+    max-width: 420px;
+    width: 92%;
+    border: 1px solid var(--rdp-border);
+    box-shadow: var(--rdp-shadow-lg);
+    color: var(--rdp-text);
+    animation: rdp-modal-scale 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes rdp-modal-scale {
+    from { transform: scale(0.94) translateY(10px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
 }
 
 .rdp-modal-content h2 {
-    margin-bottom: 16px;
-    font-size: 1.1rem;
+    margin-bottom: 20px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--rdp-text);
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .rdp-form-group {
-    margin-bottom: 12px;
+    margin-bottom: 16px;
 }
 
 .rdp-form-group label {
     display: block;
-    margin-bottom: 4px;
-    font-size: 0.85rem;
+    margin-bottom: 6px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--rdp-text-muted);
+    letter-spacing: 0.02em;
 }
 
 .rdp-form-group input {
     width: 100%;
-    padding: 8px;
+    padding: 10px 14px;
     border: 1px solid var(--rdp-input-border);
     border-radius: var(--rdp-border-radius);
     background: var(--rdp-input-bg);
     color: var(--rdp-text);
-    font-size: var(--rdp-font-size-small);
+    font-size: var(--rdp-font-size);
     font-family: inherit;
+    transition: all 0.2s ease;
 }
 
 .rdp-form-group input:focus {
     outline: none;
     border-color: var(--rdp-input-focus-border);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+    background: var(--rdp-input-bg);
+}
+
+.rdp-form-group input::placeholder {
+    color: var(--rdp-text-muted);
+    opacity: 0.6;
 }
 
 .rdp-form-checkbox label {
@@ -438,6 +568,7 @@ const STYLES = `
     align-items: center;
     gap: 8px;
     cursor: pointer;
+    color: var(--rdp-text);
 }
 
 .rdp-form-checkbox input[type="checkbox"] {
@@ -447,25 +578,47 @@ const STYLES = `
 
 .rdp-modal-buttons {
     display: flex;
-    gap: 8px;
-    margin-top: 16px;
+    gap: 12px;
+    margin-top: 24px;
 }
 
-.rdp-modal-buttons .rdp-btn { flex: 1; }
-.rdp-modal-buttons .rdp-btn-primary { background: var(--rdp-accent); color: var(--rdp-accent-text); }
-.rdp-modal-buttons .rdp-btn-primary:hover { opacity: 0.9; }
+.rdp-modal-buttons .rdp-btn { 
+    flex: 1; 
+    padding: 10px 18px;
+    font-size: 0.9rem;
+}
+
+.rdp-modal-buttons .rdp-btn-primary { 
+    background: var(--rdp-accent, #e11d48); 
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(225, 29, 72, 0.4);
+    border: 1px solid rgba(225, 29, 72, 0.2);
+}
+
+.rdp-modal-buttons .rdp-btn-primary:hover { 
+    background: var(--rdp-accent-hover, #be123c);
+    box-shadow: 0 6px 20px rgba(225, 29, 72, 0.55);
+}
+
+.rdp-modal-buttons .rdp-modal-cancel {
+    background: var(--rdp-btn-bg);
+    border: 1px solid var(--rdp-border);
+    color: var(--rdp-btn-text);
+}
 
 /* Virtual Keyboard Overlay */
 .rdp-keyboard-overlay {
     display: none;
     position: absolute;
-    background: color-mix(in srgb, var(--rdp-surface) 95%, transparent);
-    border: 2px solid var(--rdp-border);
+    background: var(--rdp-modal-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--rdp-border);
     border-radius: var(--rdp-border-radius-lg);
-    padding: 8px;
+    padding: 10px;
     z-index: 100;
     user-select: none;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--rdp-shadow-lg);
     overflow: hidden;
 }
 
@@ -475,16 +628,18 @@ const STYLES = `
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 4px 8px;
+    padding: 6px 10px;
     margin-bottom: 8px;
-    background: var(--rdp-surface);
-    border-radius: var(--rdp-border-radius);
+    background: var(--rdp-surface-elevated);
+    border: 1px solid var(--rdp-border);
+    border-radius: calc(var(--rdp-border-radius) - 2px);
     cursor: move;
 }
 
 .rdp-keyboard-title {
-    font-size: 0.8rem;
-    color: var(--rdp-text-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--rdp-text);
 }
 
 .rdp-keyboard-close {
@@ -495,9 +650,11 @@ const STYLES = `
     cursor: pointer;
     padding: 2px 6px;
     line-height: 1;
+    border-radius: 4px;
+    transition: all 0.15s;
 }
 
-.rdp-keyboard-close:hover { color: var(--rdp-error); }
+.rdp-keyboard-close:hover { color: var(--rdp-error); background: rgba(244, 63, 94, 0.15); }
 
 .rdp-keyboard-content {
     transform-origin: top left;
@@ -507,42 +664,54 @@ const STYLES = `
 .rdp-keyboard-rows {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
 }
 
 .rdp-keyboard-row {
     display: flex;
-    gap: 4px;
+    gap: 5px;
     justify-content: center;
 }
 
 .rdp-key {
-    background: var(--rdp-btn-bg);
-    border: 1px solid var(--rdp-border);
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     color: var(--rdp-btn-text);
     padding: 8px 12px;
     min-width: 36px;
     height: 36px;
-    border-radius: var(--rdp-border-radius);
+    border-radius: 6px;
     cursor: pointer;
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     font-family: inherit;
+    font-weight: 500;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.1s, transform 0.05s, color 0.1s;
+    transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
-.rdp-key:hover { background: var(--rdp-btn-hover); }
-.rdp-key:active { transform: scale(0.95); background: var(--rdp-btn-active-bg); color: var(--rdp-btn-active-text); }
-.rdp-key.pressed { background: var(--rdp-btn-active-bg); color: var(--rdp-btn-active-text); }
+.rdp-key:hover { 
+    background: rgba(51, 65, 85, 0.95); 
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.rdp-key:active { transform: scale(0.94); background: var(--rdp-accent); color: #ffffff; }
+.rdp-key.pressed { background: var(--rdp-accent); color: #ffffff; }
 
 .rdp-key-wide { min-width: 60px; }
 .rdp-key-wider { min-width: 80px; }
 .rdp-key-widest { min-width: 100px; }
 .rdp-key-space { min-width: 200px; }
-.rdp-key-special { background: color-mix(in srgb, var(--rdp-btn-bg) 80%, var(--rdp-accent) 20%); }
-.rdp-key-special:hover { background: color-mix(in srgb, var(--rdp-btn-hover) 80%, var(--rdp-accent) 20%); }
+.rdp-key-special { 
+    background: rgba(99, 102, 241, 0.25); 
+    border-color: rgba(99, 102, 241, 0.4);
+    color: #e0e7ff;
+}
+.rdp-key-special:hover { 
+    background: rgba(99, 102, 241, 0.4); 
+}
 
 .rdp-keyboard-resize {
     position: absolute;
@@ -594,14 +763,30 @@ const TEMPLATE = `
             <span class="rdp-status-text">Disconnected</span>
         </div>
         <div class="rdp-controls">
-            <button class="rdp-btn rdp-btn-no-wrap rdp-btn-connect" data-collapse-priority="1">Connect</button>
-            <button class="rdp-btn rdp-btn-no-wrap rdp-btn-disconnect" data-collapse-priority="2" disabled>Disconnect</button>
-            <button class="rdp-btn rdp-btn-no-wrap rdp-btn-keyboard" data-collapse-priority="never" disabled title="Toggle Virtual Keyboard">⌨️</button>
-            <button class="rdp-btn rdp-btn-no-wrap rdp-btn-mute" data-collapse-priority="never" disabled title="Toggle Audio">🔊</button>
-            <button class="rdp-btn rdp-btn-no-wrap rdp-btn-screenshot" data-collapse-priority="never" disabled title="Take Screenshot">📷</button>
-            <button class="rdp-btn rdp-btn-no-wrap rdp-btn-fullscreen" data-collapse-priority="never">⛶</button>
+            <button class="rdp-btn rdp-btn-no-wrap rdp-btn-connect" data-collapse-priority="1">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>Connect</span>
+            </button>
+            <button class="rdp-btn rdp-btn-no-wrap rdp-btn-disconnect" data-collapse-priority="2" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg>
+                <span>Disconnect</span>
+            </button>
+            <button class="rdp-btn rdp-btn-no-wrap rdp-btn-keyboard" data-collapse-priority="never" disabled title="Toggle Virtual Keyboard">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect><line x1="6" y1="8" x2="6.01" y2="8"></line><line x1="10" y1="8" x2="10.01" y2="8"></line><line x1="14" y1="8" x2="14.01" y2="8"></line><line x1="18" y1="8" x2="18.01" y2="8"></line><line x1="6" y1="12" x2="6.01" y2="12"></line><line x1="10" y1="12" x2="10.01" y2="12"></line><line x1="14" y1="12" x2="14.01" y2="12"></line><line x1="18" y1="12" x2="18.01" y2="12"></line><line x1="7" y1="16" x2="17" y2="16"></line></svg>
+            </button>
+            <button class="rdp-btn rdp-btn-no-wrap rdp-btn-mute" data-collapse-priority="never" disabled title="Toggle Audio">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            </button>
+            <button class="rdp-btn rdp-btn-no-wrap rdp-btn-screenshot" data-collapse-priority="never" disabled title="Take Screenshot">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+            </button>
+            <button class="rdp-btn rdp-btn-no-wrap rdp-btn-fullscreen" data-collapse-priority="never" title="Toggle Fullscreen">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+            </button>
             <div class="rdp-overflow-container">
-                <button class="rdp-btn rdp-btn-overflow" title="More options">▼</button>
+                <button class="rdp-btn rdp-btn-overflow" title="More options">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
                 <div class="rdp-overflow-dropdown"></div>
             </div>
         </div>
@@ -610,8 +795,15 @@ const TEMPLATE = `
     <div class="rdp-screen-wrapper">
         <div class="rdp-screen">
             <div class="rdp-loading">
-                <div class="rdp-spinner"></div>
-                <p>Click Connect to start</p>
+                <div class="rdp-icon-standby">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                </div>
+                <p>No Active Session</p>
+                <div class="rdp-loading-hint">Select a server or click Add Server in sidebar to connect</div>
             </div>
             <canvas class="rdp-canvas" width="1280" height="720" style="display: none;"></canvas>
             
@@ -744,25 +936,25 @@ const TEMPLATE = `
 
     <div class="rdp-modal">
         <div class="rdp-modal-content">
-            <h2>Connect to Remote Desktop</h2>
+            <h2>Add & Connect Server</h2>
             <div class="rdp-form-group">
-                <label>Host</label>
-                <input type="text" class="rdp-input-host" placeholder="192.168.1.100">
+                <label>Server Host / IP Address</label>
+                <input type="text" class="rdp-input-host" placeholder="103.99.38.236 or rdp.domain.com" spellcheck="false">
             </div>
             <div class="rdp-form-group">
-                <label>Port</label>
+                <label>RDP Port</label>
                 <input type="number" class="rdp-input-port" value="3389">
             </div>
             <div class="rdp-form-group">
                 <label>Username</label>
-                <input type="text" class="rdp-input-user" placeholder="Administrator">
+                <input type="text" class="rdp-input-user" placeholder="Administrator" spellcheck="false">
             </div>
             <div class="rdp-form-group">
                 <label>Password</label>
-                <input type="password" class="rdp-input-pass" placeholder="Password">
+                <input type="password" class="rdp-input-pass" placeholder="Enter password">
             </div>
             <div class="rdp-modal-buttons">
-                <button class="rdp-btn rdp-btn-primary rdp-modal-connect">Connect</button>
+                <button class="rdp-btn rdp-btn-primary rdp-modal-connect">Connect Server</button>
                 <button class="rdp-btn rdp-modal-cancel">Cancel</button>
             </div>
         </div>
@@ -1720,6 +1912,9 @@ export class RDPClient {
             // Hide modal if it's open (e.g., when connect() is called via API)
             if (this._el.modal.classList.contains('active')) {
                 this._el.modal.classList.remove('active');
+                if (this._container) {
+                    this._container.classList.remove('rdp-modal-active');
+                }
             }
 
             this._pendingConnect = { resolve, reject };
@@ -2292,11 +2487,31 @@ export class RDPClient {
         }
     }
 
-    _showModal() {
+    _showModal(prefill = {}) {
+        if (prefill.host) this._el.inputHost.value = prefill.host;
+        if (prefill.port) this._el.inputPort.value = prefill.port;
+        if (prefill.user) this._el.inputUser.value = prefill.user;
+        if (prefill.pass) this._el.inputPass.value = prefill.pass;
         this._el.modal.classList.add('active');
+        if (this._container) {
+            this._container.classList.add('rdp-modal-active');
+        }
         // Hide cancel button when keepConnectionModalOpen is enabled
         this._el.modalCancel.style.display = this.options.keepConnectionModalOpen ? 'none' : '';
-        this._el.inputHost.focus();
+        if (!this._el.inputHost.value) {
+            this._el.inputHost.focus();
+        } else if (!this._el.inputPass.value) {
+            this._el.inputPass.focus();
+        }
+        this._emit('modal-shown');
+    }
+
+    /**
+     * Show connection modal publicly
+     * @param {Object} [prefill] - Optional credentials to prefill in the modal
+     */
+    showModal(prefill) {
+        this._showModal(prefill);
     }
 
     _hideModal() {
@@ -2305,6 +2520,17 @@ export class RDPClient {
             return;
         }
         this._el.modal.classList.remove('active');
+        if (this._container) {
+            this._container.classList.remove('rdp-modal-active');
+        }
+        this._emit('modal-hidden');
+    }
+
+    /**
+     * Hide connection modal publicly
+     */
+    hideModal() {
+        this._hideModal();
     }
 
     _handleModalConnect() {
@@ -3248,12 +3474,17 @@ export class RDPClient {
      * Show the virtual keyboard
      * @public
      */
+    /**
+     * Show the virtual keyboard
+     * @public
+     */
     showKeyboard() {
-        if (!this._isConnected) return;
-        
         const overlay = this._el.keyboardOverlay;
         const content = this._el.keyboardContent;
-        const screenRect = this._el.screen.getBoundingClientRect();
+        let screenRect = this._el.screen.getBoundingClientRect();
+        if (!screenRect.width || !screenRect.height) {
+            screenRect = { width: Math.max(window.innerWidth - 300, 800), height: Math.max(window.innerHeight - 100, 600) };
+        }
         
         // Reset scale to measure natural size
         content.style.transform = 'scale(1)';
@@ -3263,9 +3494,9 @@ export class RDPClient {
         if (this._keyboardBaseWidth === 0) {
             const contentRect = content.getBoundingClientRect();
             const titlebarRect = this._el.keyboardTitlebar.getBoundingClientRect();
-            this._keyboardBaseWidth = contentRect.width;
-            this._keyboardBaseHeight = contentRect.height;  // Content only (rows)
-            this._keyboardTitlebarHeight = titlebarRect.height + 8; // +8 for margin
+            this._keyboardBaseWidth = contentRect.width || 760;
+            this._keyboardBaseHeight = contentRect.height || 260;  // Content only (rows)
+            this._keyboardTitlebarHeight = (titlebarRect.height || 36) + 8; // +8 for margin
         }
         
         // Scale limits - adjusted for better usability
@@ -3273,22 +3504,22 @@ export class RDPClient {
         const maxScale = 1.2;
         
         // Calculate initial scale (try to fit 80% of screen width, but clamp to limits)
-        let scale = Math.min((screenRect.width * 0.8 - 16) / this._keyboardBaseWidth, maxScale);
+        let scale = Math.min((screenRect.width * 0.8 - 16) / (this._keyboardBaseWidth || 760), maxScale);
         scale = Math.max(scale, minScale);
         
         // Calculate dimensions: width and content are scaled, titlebar is not
-        const calcWidth = (s) => (this._keyboardBaseWidth * s) + 16;
-        const calcHeight = (s) => (this._keyboardBaseHeight * s) + this._keyboardTitlebarHeight + 16;
+        const calcWidth = (s) => ((this._keyboardBaseWidth || 760) * s) + 16;
+        const calcHeight = (s) => ((this._keyboardBaseHeight || 260) * s) + this._keyboardTitlebarHeight + 16;
         
         // Check if max scale still fits in canvas
         const maxWidth = screenRect.width - 20;  // Leave some margin
         const maxHeight = screenRect.height - 40;  // Leave some margin
         
         if (calcWidth(scale) > maxWidth) {
-            scale = Math.max(minScale, (maxWidth - 16) / this._keyboardBaseWidth);
+            scale = Math.max(minScale, (maxWidth - 16) / (this._keyboardBaseWidth || 760));
         }
         if (calcHeight(scale) > maxHeight) {
-            const heightScale = (maxHeight - this._keyboardTitlebarHeight - 16) / this._keyboardBaseHeight;
+            const heightScale = (maxHeight - this._keyboardTitlebarHeight - 16) / (this._keyboardBaseHeight || 260);
             scale = Math.max(minScale, Math.min(scale, heightScale));
         }
         
@@ -3320,6 +3551,18 @@ export class RDPClient {
         this._keyboardVisible = false;
         this._resetKeyboardModifiers();
         this._emit('keyboardHide');
+    }
+
+    /**
+     * Toggle virtual keyboard visibility
+     * @public
+     */
+    toggleKeyboard() {
+        if (this.isKeyboardVisible()) {
+            this.hideKeyboard();
+        } else {
+            this.showKeyboard();
+        }
     }
     
     /**

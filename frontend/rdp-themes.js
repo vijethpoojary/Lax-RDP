@@ -88,104 +88,143 @@
 // ============================================================
 
 /**
- * Dark theme - Default theme with deep blues
+ * Dark theme - Default enterprise SaaS theme with deep space obsidian & indigo glow
  */
 export const darkTheme = {
     colors: {
-        background: '#1a1a2e',
-        surface: '#16213e',
-        border: '#0f3460',
-        text: '#eeeeee',
-        textMuted: '#888888',
-        accent: '#51cf66',
-        accentText: '#000000',
-        error: '#ff6b6b',
-        success: '#51cf66',
-        buttonBg: '#0f3460',
-        buttonHover: '#1a4a7a',
-        buttonText: '#eeeeee',
-        buttonActiveBg: '#51cf66',
-        buttonActiveText: '#000000',
-        inputBg: '#1a1a2e',
-        inputBorder: '#0f3460',
-        inputFocusBorder: '#51cf66',
+        background: '#080c14',
+        surface: '#0f172a',
+        glassBg: 'rgba(15, 23, 42, 0.78)',
+        surfaceElevated: '#1e293b',
+        border: 'rgba(255, 255, 255, 0.08)',
+        text: '#f8fafc',
+        textMuted: '#94a3b8',
+        accent: '#6366f1',
+        accentHover: '#4f46e5',
+        accentText: '#ffffff',
+        error: '#f43f5e',
+        success: '#10b981',
+        buttonBg: 'rgba(30, 41, 59, 0.75)',
+        buttonHover: 'rgba(51, 65, 85, 0.95)',
+        buttonText: '#f1f5f9',
+        buttonActiveBg: '#6366f1',
+        buttonActiveText: '#ffffff',
+        inputBg: 'rgba(8, 12, 20, 0.85)',
+        inputBorder: 'rgba(255, 255, 255, 0.12)',
+        inputFocusBorder: '#6366f1',
+        modalOverlay: 'rgba(3, 7, 18, 0.75)',
+        modalBg: 'linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%)',
+        screenBg: '#000000',
+        screenShadow: 'inset 0 0 30px rgba(0, 0, 0, 0.8), 0 8px 30px rgba(0, 0, 0, 0.4)',
+        shadowLg: '0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08)',
     },
     typography: {
-        fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+        fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
         fontSize: '14px',
         fontSizeSmall: '0.85rem',
     },
     shape: {
-        borderRadius: '4px',
-        borderRadiusLarge: '8px',
+        borderRadius: '8px',
+        borderRadiusLarge: '16px',
+    },
+    fonts: {
+        googleFonts: [
+            'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'
+        ]
     }
 };
 
 /**
- * Light theme - Clean light mode
+ * Light theme - Crisp Apple/Linear-inspired SaaS light mode
  */
 export const lightTheme = {
     colors: {
-        background: '#f5f5f5',
+        background: '#f8fafc',
         surface: '#ffffff',
-        border: '#e0e0e0',
-        text: '#1a1a1a',
-        textMuted: '#666666',
-        accent: '#2196f3',
+        glassBg: 'rgba(255, 255, 255, 0.95)',
+        surfaceElevated: '#f1f5f9',
+        border: 'rgba(203, 213, 225, 0.8)',
+        text: '#0f172a',
+        textMuted: '#64748b',
+        accent: '#e11d48',
+        accentHover: '#be123c',
         accentText: '#ffffff',
-        error: '#d32f2f',
-        success: '#388e3c',
-        buttonBg: '#e3e3e3',
-        buttonHover: '#d0d0d0',
-        buttonText: '#1a1a1a',
-        buttonActiveBg: '#2196f3',
+        error: '#e11d48',
+        success: '#10b981',
+        buttonBg: '#ffffff',
+        buttonHover: '#fff1f2',
+        buttonText: '#1e293b',
+        buttonActiveBg: '#e11d48',
         buttonActiveText: '#ffffff',
         inputBg: '#ffffff',
-        inputBorder: '#cccccc',
-        inputFocusBorder: '#2196f3',
+        inputBorder: '#cbd5e1',
+        inputFocusBorder: '#e11d48',
+        modalOverlay: 'rgba(15, 23, 42, 0.45)',
+        modalBg: '#ffffff',
+        screenBg: '#0f172a',
+        screenShadow: '0 8px 30px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.06)',
+        shadowLg: '0 20px 40px -15px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.08)',
     },
     typography: {
-        fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+        fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
         fontSize: '14px',
         fontSizeSmall: '0.85rem',
     },
     shape: {
-        borderRadius: '4px',
-        borderRadiusLarge: '8px',
+        borderRadius: '8px',
+        borderRadiusLarge: '16px',
+    },
+    fonts: {
+        googleFonts: [
+            'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'
+        ]
     }
 };
 
 /**
- * Midnight theme - Pure dark with purple accents
+ * Midnight theme - Deep obsidian with electric neon cyan accents
  */
 export const midnightTheme = {
     colors: {
-        background: '#0d0d0d',
-        surface: '#1a1a1a',
-        border: '#333333',
-        text: '#e0e0e0',
-        textMuted: '#808080',
-        accent: '#bb86fc',
+        background: '#030712',
+        surface: '#0b0f19',
+        glassBg: 'rgba(11, 15, 25, 0.85)',
+        surfaceElevated: '#111827',
+        border: 'rgba(6, 182, 212, 0.18)',
+        text: '#f9fafb',
+        textMuted: '#9ca3af',
+        accent: '#06b6d4',
+        accentHover: '#0891b2',
         accentText: '#000000',
-        error: '#cf6679',
-        success: '#03dac6',
-        buttonBg: '#2d2d2d',
-        buttonHover: '#404040',
-        buttonText: '#e0e0e0',
-        buttonActiveBg: '#bb86fc',
+        error: '#f43f5e',
+        success: '#10b981',
+        buttonBg: 'rgba(17, 24, 39, 0.85)',
+        buttonHover: 'rgba(31, 41, 55, 0.95)',
+        buttonText: '#f3f4f6',
+        buttonActiveBg: '#06b6d4',
         buttonActiveText: '#000000',
-        inputBg: '#1a1a1a',
-        inputBorder: '#333333',
-        inputFocusBorder: '#bb86fc',
+        inputBg: '#030712',
+        inputBorder: 'rgba(6, 182, 212, 0.25)',
+        inputFocusBorder: '#06b6d4',
+        modalOverlay: 'rgba(0, 0, 0, 0.85)',
+        modalBg: 'linear-gradient(180deg, #0b1329 0%, #030712 100%)',
+        screenBg: '#000000',
+        screenShadow: 'inset 0 0 30px rgba(0, 0, 0, 0.9), 0 8px 30px rgba(0, 0, 0, 0.6)',
+        shadowLg: '0 20px 40px -15px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(6, 182, 212, 0.25)',
     },
     typography: {
-        fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+        fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
         fontSize: '14px',
         fontSizeSmall: '0.85rem',
     },
     shape: {
-        borderRadius: '4px',
-        borderRadiusLarge: '8px',
+        borderRadius: '8px',
+        borderRadiusLarge: '16px',
+    },
+    fonts: {
+        googleFonts: [
+            'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'
+        ]
     }
 };
 
@@ -196,21 +235,29 @@ export const highContrastTheme = {
     colors: {
         background: '#000000',
         surface: '#000000',
+        glassBg: '#000000',
+        surfaceElevated: '#111111',
         border: '#ffffff',
         text: '#ffffff',
         textMuted: '#ffff00',
         accent: '#00ff00',
+        accentHover: '#00cc00',
         accentText: '#000000',
         error: '#ff0000',
         success: '#00ff00',
         buttonBg: '#000000',
-        buttonHover: '#333333',
+        buttonHover: '#222222',
         buttonText: '#ffffff',
         buttonActiveBg: '#ffff00',
         buttonActiveText: '#000000',
         inputBg: '#000000',
         inputBorder: '#ffffff',
         inputFocusBorder: '#00ff00',
+        modalOverlay: 'rgba(0, 0, 0, 0.9)',
+        modalBg: '#000000',
+        screenBg: '#000000',
+        screenShadow: 'none',
+        shadowLg: '0 0 0 2px #ffffff',
     },
     typography: {
         fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
@@ -247,12 +294,12 @@ export const themes = {
  * @returns {Object} Complete theme with all values resolved
  */
 export function resolveTheme(themeConfig = {}) {
-    // Start with dark theme as base
-    const baseTheme = themeConfig.preset ? themes[themeConfig.preset] : darkTheme;
+    // Default to clean light SaaS theme
+    const baseTheme = themeConfig.preset ? themes[themeConfig.preset] : lightTheme;
     
     if (!baseTheme) {
-        console.warn(`[RDPTheme] Unknown preset "${themeConfig.preset}", falling back to dark`);
-        return resolveTheme({ ...themeConfig, preset: 'dark' });
+        console.warn(`[RDPTheme] Unknown preset "${themeConfig.preset}", falling back to light`);
+        return resolveTheme({ ...themeConfig, preset: 'light' });
     }
     
     // Deep merge user overrides
@@ -276,10 +323,13 @@ export function themeToCssVars(theme) {
         const colorMap = {
             background: '--rdp-bg',
             surface: '--rdp-surface',
+            glassBg: '--rdp-glass-bg',
+            surfaceElevated: '--rdp-surface-elevated',
             border: '--rdp-border',
             text: '--rdp-text',
             textMuted: '--rdp-text-muted',
             accent: '--rdp-accent',
+            accentHover: '--rdp-accent-hover',
             accentText: '--rdp-accent-text',
             error: '--rdp-error',
             success: '--rdp-success',
@@ -291,6 +341,11 @@ export function themeToCssVars(theme) {
             inputBg: '--rdp-input-bg',
             inputBorder: '--rdp-input-border',
             inputFocusBorder: '--rdp-input-focus-border',
+            modalOverlay: '--rdp-modal-overlay',
+            modalBg: '--rdp-modal-bg',
+            screenBg: '--rdp-screen-bg',
+            screenShadow: '--rdp-screen-shadow',
+            shadowLg: '--rdp-shadow-lg',
         };
         
         for (const [key, cssVar] of Object.entries(colorMap)) {
