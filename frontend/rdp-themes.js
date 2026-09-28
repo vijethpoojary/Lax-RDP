@@ -228,6 +228,40 @@ export const highContrastTheme = {
 // ============================================================
 
 /**
+ * Racko RDP theme — light surfaces, red accent (#E53935)
+ */
+export const rackoTheme = {
+    colors: {
+        background: '#f4f5f7',
+        surface: '#ffffff',
+        border: '#e0e2e7',
+        text: '#1a1c23',
+        textMuted: '#6b7280',
+        accent: '#E53935',
+        accentText: '#ffffff',
+        error: '#d32f2f',
+        success: '#2e7d32',
+        buttonBg: '#f0f1f4',
+        buttonHover: '#e4e6eb',
+        buttonText: '#1a1c23',
+        buttonActiveBg: '#E53935',
+        buttonActiveText: '#ffffff',
+        inputBg: '#f9fafb',
+        inputBorder: '#d1d5db',
+        inputFocusBorder: '#E53935',
+    },
+    typography: {
+        fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+        fontSize: '14px',
+        fontSizeSmall: '0.85rem',
+    },
+    shape: {
+        borderRadius: '6px',
+        borderRadiusLarge: '12px',
+    }
+};
+
+/**
  * Available theme presets
  */
 export const themes = {
@@ -235,6 +269,7 @@ export const themes = {
     light: lightTheme,
     midnight: midnightTheme,
     highContrast: highContrastTheme,
+    racko: rackoTheme,
 };
 
 // ============================================================

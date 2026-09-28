@@ -273,21 +273,37 @@ const STYLES = `
 }
 
 .rdp-loading p {
-    color: #ccc;
+    color: var(--rdp-text-muted);
+    font-size: var(--rdp-font-size-small);
+    margin-top: 10px;
 }
 
+/* Thin animated line replaces the old spinning ring */
 .rdp-spinner {
-    width: 36px;
-    height: 36px;
-    border: 3px solid #333;
-    border-top-color: var(--rdp-accent);
-    border-radius: 50%;
-    animation: rdp-spin 1s linear infinite;
-    margin: 0 auto 12px;
+    width: 120px;
+    height: 3px;
+    background: var(--rdp-border);
+    border-radius: 2px;
+    margin: 0 auto 10px;
+    overflow: hidden;
+    position: relative;
 }
 
-@keyframes rdp-spin {
-    to { transform: rotate(360deg); }
+.rdp-spinner::after {
+    content: '';
+    position: absolute;
+    left: -40%;
+    top: 0;
+    width: 40%;
+    height: 100%;
+    background: var(--rdp-accent);
+    border-radius: 2px;
+    animation: rdp-slide 1.2s ease-in-out infinite;
+}
+
+@keyframes rdp-slide {
+    0%   { left: -40%; }
+    100% { left: 100%; }
 }
 
 /* Bottom Bar */
@@ -386,7 +402,7 @@ const STYLES = `
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.7);
+    background: rgba(0, 0, 0, 0.45);
     justify-content: center;
     align-items: center;
     z-index: 10;
@@ -396,36 +412,44 @@ const STYLES = `
 
 .rdp-modal-content {
     background: var(--rdp-surface);
-    padding: 24px;
-    border-radius: var(--rdp-border-radius-lg);
-    max-width: 360px;
+    padding: 32px 28px 24px;
+    border-radius: 12px;
+    max-width: 400px;
     width: 90%;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
 }
 
 .rdp-modal-content h2 {
-    margin-bottom: 16px;
-    font-size: 1.1rem;
+    margin-bottom: 4px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--rdp-text);
 }
 
 .rdp-form-group {
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 }
 
 .rdp-form-group label {
     display: block;
-    margin-bottom: 4px;
-    font-size: 0.85rem;
+    margin-bottom: 5px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--rdp-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
 
 .rdp-form-group input {
     width: 100%;
-    padding: 8px;
-    border: 1px solid var(--rdp-input-border);
-    border-radius: var(--rdp-border-radius);
+    padding: 9px 12px;
+    border: 1.5px solid var(--rdp-input-border);
+    border-radius: 8px;
     background: var(--rdp-input-bg);
     color: var(--rdp-text);
-    font-size: var(--rdp-font-size-small);
+    font-size: var(--rdp-font-size);
     font-family: inherit;
+    transition: border-color 0.15s;
 }
 
 .rdp-form-group input:focus {
@@ -447,11 +471,11 @@ const STYLES = `
 
 .rdp-modal-buttons {
     display: flex;
-    gap: 8px;
-    margin-top: 16px;
+    gap: 10px;
+    margin-top: 20px;
 }
 
-.rdp-modal-buttons .rdp-btn { flex: 1; }
+.rdp-modal-buttons .rdp-btn { flex: 1; padding: 10px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; }
 .rdp-modal-buttons .rdp-btn-primary { background: var(--rdp-accent); color: var(--rdp-accent-text); }
 .rdp-modal-buttons .rdp-btn-primary:hover { opacity: 0.9; }
 
@@ -2258,6 +2282,22 @@ export class RDPClient {
             this._eventHandlers[event] = this._eventHandlers[event]
                 .filter(h => h !== handler);
         }
+    }
+
+    /**
+     * Open the "Add Server" connection dialog.
+     * Public wrapper around the internal _showModal().
+     */
+    openConnectDialog() {
+        this._showModal();
+    }
+
+    /**
+     * Toggle fullscreen mode.
+     * Public wrapper around the internal _toggleFullscreen().
+     */
+    toggleFullscreen() {
+        this._toggleFullscreen();
     }
 
     /**
