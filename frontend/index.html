@@ -640,8 +640,16 @@
     import { RDPClient } from './rdp-client.js';
 
     // ── Create RDP client ───────────────────────────────────────────────────
+    // Compute WebSocket URL from the current page location so the same build
+    // works in local dev (port 8000 → ws://hostname:8765) and behind a reverse
+    // proxy in production (any other port → wss?://hostname/ws/).
+    const _scheme = location.protocol === 'https:' ? 'wss' : 'ws';
+    const _wsUrl  = location.port === '8000'
+        ? `${_scheme}://${location.hostname}:8765`
+        : `${_scheme}://${location.host}/ws/`;
+
     const client = new RDPClient(document.getElementById('rdp-container'), {
-        wsUrl: 'ws://localhost:8765',
+        wsUrl: _wsUrl,
         showTopBar: false,
         showBottomBar: false,
         keepConnectionModalOpen: false,
